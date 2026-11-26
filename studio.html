@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>The Studio — Achme Studio</title>
+  <meta name="description" content="Walk around the Achme Studio — a line-drawn room where we make things." />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;450;500;550;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/studio.css" />
+  <script>
+    try { if (localStorage.getItem('achme-studio-theme') === 'dark') document.documentElement.setAttribute('data-dark', ''); } catch (e) {}
+  </script>
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <h1 class="sr-only">The Achme Studio</h1>
+  <canvas id="scene" role="img" aria-label="Interactive line drawing of the Achme Studio. Use the area buttons at the bottom to move around."></canvas>
+
+  <div class="loader" id="loader"><span class="loader-text">sketching the studio…</span></div>
+
+  <div class="ui">
+    <div class="tools">
+      <button class="tool" id="soundBtn" aria-label="Toggle sound" aria-pressed="false" title="Sound">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 8h3l4-3v10l-4-3H3z" fill="currentColor"/><g class="waves" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M13 7.5a3.5 3.5 0 0 1 0 5"/><path d="M15.2 5.5a6.5 6.5 0 0 1 0 9"/></g><path class="mute-x" d="M13 8l4 4m0-4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <button class="tool" id="themeBtn" aria-label="Toggle light / dark" title="Light / dark">
+        <svg class="sun" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4"/></g></svg>
+        <svg class="moon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8z" fill="currentColor"/></svg>
+      </button>
+      <button class="tool" id="helpBtn" aria-label="How to explore" aria-expanded="false" title="Help">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="currentColor"/><path d="M7.8 7.6a2.3 2.3 0 1 1 3.3 2.1c-.7.4-1.1.8-1.1 1.6v.4" fill="none" stroke="var(--paper)" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="14.2" r="1" fill="var(--paper)"/></svg>
+      </button>
+      <button class="tool" id="aboutBtn" aria-label="About this room" aria-expanded="false" title="About">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="currentColor"/><path d="M10 9v5" stroke="var(--paper)" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="6.3" r="1.1" fill="var(--paper)"/></svg>
+      </button>
+
+      <div class="pop" id="help" hidden>
+        <p>drag to look around</p>
+        <p>click an area to step into it</p>
+        <p>click any object to pick it up</p>
+        <p>scroll or pinch to look closer</p>
+        <p>esc to step back</p>
+      </div>
+      <div class="pop" id="about" hidden>
+        <p><b>The Achme Studio</b>, drawn in lines.</p>
+        <p>Six corners of the room where we work. Nearly everything can be picked up.</p>
+      </div>
+    </div>
+
+    <a class="close" href="index.html" aria-label="Back to Achme Studio" title="Back">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </a>
+
+    <div class="hint" id="hint"></div>
+
+    <nav class="zones" id="zones" aria-label="Studio areas">
+      <span class="pill" aria-hidden="true"></span>
+    </nav>
+
+    <div class="card" id="card" role="status" aria-live="polite" hidden>
+      <p class="card-k" id="cardK"></p>
+      <h2 id="cardT"></h2>
+      <p id="cardD"></p>
+      <p class="card-h">drag to spin · esc to put it back</p>
+    </div>
+
+    <div class="tip" id="tip" hidden></div>
+
+    <ul class="sr-only" id="objList" aria-label="Objects in this area"></ul>
+  </div>
+
+  <script type="module" src="js/studio/main.js"></script>
+</body>
+</html>

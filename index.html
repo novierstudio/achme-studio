@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Achme Studio — Creative Custom Studio</title>
+  <meta name="description" content="Achme Studio is a small creative studio making custom brands, products and interfaces — and sweating the tiny details." />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+  <script>
+    try { const t = localStorage.getItem('achme-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="page">
+    <h1 class="sr-only">Achme Studio</h1>
+
+    <div class="wrap" id="wrap">
+      <!-- Sticky sidebar -->
+      <aside class="side">
+        <nav class="nav" aria-label="Sections">
+          <div class="tabs" id="tabs" role="tablist">
+            <span class="pill" aria-hidden="true"></span>
+            <button class="tab" role="tab" data-panel="index" data-active>Index</button>
+            <button class="tab" role="tab" data-panel="work">Work</button>
+            <button class="tab" role="tab" data-panel="writing">Writing</button>
+          </div>
+          <button class="theme-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+          </button>
+        </nav>
+
+        <div class="ov">
+          <div class="who">
+            <p>Achme Studio</p>
+            <p>Creative custom studio — brand, product &amp; interface.</p>
+          </div>
+          <p>We're a small team that designs everything from identities to interfaces, and spends a little too long on how one tiny interaction feels.</p>
+          <p>Currently building with <a href="#" target="_blank" rel="noopener">Northwind</a>. Previously worked with <a href="#">Halcyon</a>, Larkspur, <a href="#">Orbital Coffee</a>, Fieldnote and Mira Health.</p>
+        </div>
+
+        <div class="contact">
+          <a href="#" target="_blank" rel="noopener">Instagram</a>
+          <a href="#" target="_blank" rel="noopener">Dribbble</a>
+          <a href="mailto:hello@example.com">Email</a>
+        </div>
+
+        <a class="cave" href="studio.html">
+          <span class="cave-ico" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="40" height="40"><path d="M20 6 34 14v14L20 36 6 28V14z" fill="var(--fill)" stroke="var(--line-strong)"/><path d="M6 14l14 8 14-8M20 22v14" fill="none" stroke="var(--line-strong)"/><rect x="11" y="20" width="5" height="6" transform="skewY(30)" fill="var(--accent)" opacity=".85"/></svg>
+          </span>
+          <span><b>Step into the Studio</b><br /><span class="mute">A little 3D tour of where we work →</span></span>
+        </a>
+      </aside>
+
+      <!-- Content -->
+      <main class="work enter" id="work">
+        <section class="panel" data-panel="index" aria-label="Index">
+          <div class="cols" id="grid"></div>
+        </section>
+
+        <section class="panel" data-panel="work" hidden aria-label="Work">
+          <ul class="work-list" id="workList"></ul>
+        </section>
+
+        <section class="panel" data-panel="writing" hidden aria-label="Writing">
+          <ul class="work-list" id="writingList"></ul>
+        </section>
+
+        <footer class="foot">
+          <svg class="sig" viewBox="0 0 120 40" aria-hidden="true">
+            <path d="M6 30c8-18 14-24 17-22s-6 20-2 21 9-14 12-14-3 12 1 12 6-8 9-9 1 8 4 8 5-10 9-10-1 9 3 9 7-6 10-10 2 8 6 8 8-5 12-9 3 6 7 6 9-4 14-6" />
+          </svg>
+          <p class="copy">© 2026 Achme Studio</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" aria-label="Close">Esc</button>
+    <figure class="lb-fig">
+      <div class="lb-media" id="lbMedia"></div>
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+
+  <script src="js/home.js"></script>
+</body>
+</html>
